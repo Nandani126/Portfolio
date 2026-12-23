@@ -181,6 +181,7 @@ export const projects = [
     liveUrl: null,
     // Real screenshots fetched directly from github.com/Nandani126/Restaurant-Ratings-Analysis
     screenshotUrl: './images/projects/restaurant-1.png',
+    isRealScreenshot: true,
     gallery: [
       { src: './images/projects/restaurant-1.png', label: 'Home Overview' },
       { src: './images/projects/restaurant-2.png', label: 'Dining Insights' },
@@ -211,8 +212,11 @@ export const projects = [
     githubLabel: 'View GitHub Repo',
     isRepoVerified: true,
     liveUrl: null,
-    screenshotUrl: null,
-    gallery: [],
+    screenshotUrl: './images/projects/hr-analytics-preview.png',
+    isRealScreenshot: false,
+    gallery: [
+      { src: './images/projects/hr-analytics-preview.png', label: 'Dashboard Layout' },
+    ],
   },
   {
     id: 'superstore-sales',
@@ -235,8 +239,12 @@ export const projects = [
     githubLabel: 'View GitHub Repo',
     isRepoVerified: true,
     liveUrl: null,
-    screenshotUrl: null,
-    gallery: [],
+    screenshotUrl: './images/projects/superstore-sales-p1.png',
+    isRealScreenshot: false,
+    gallery: [
+      { src: './images/projects/superstore-sales-p1.png', label: 'Page 1 · Overview' },
+      { src: './images/projects/superstore-sales-p2.png', label: 'Page 2 · 15-Day Forecast' },
+    ],
   },
 ];
 

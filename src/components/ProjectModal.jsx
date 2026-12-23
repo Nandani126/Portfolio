@@ -102,7 +102,9 @@ export default function ProjectModal({ project, onClose }) {
                       <img
                         src={currentImage.src}
                         alt={`${project.title} — ${currentImage.label}`}
-                        className="h-full w-full bg-slate-100/95 object-contain"
+                        className={`h-full w-full object-contain ${
+                          project.isRealScreenshot ? 'bg-slate-100/95' : 'bg-navy-950'
+                        }`}
                       />
                       {gallery.length > 1 && (
                         <>

@@ -70,16 +70,16 @@ export default function Projects() {
                       </div>
                     </button>
 
-                    {/* Real screenshot count OR preview note */}
-                    {project.gallery?.length > 0 ? (
+                    {/* Real screenshot count OR conceptual layout badge */}
+                    {project.isRealScreenshot && project.gallery?.length > 0 ? (
                       <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-emerald-400/40 bg-navy-950/85 px-2.5 py-1 font-mono text-[10px] text-emerald-300 backdrop-blur-md">
                         Actual Dashboard · {project.gallery.length} Views
                       </span>
-                    ) : !project.screenshotUrl ? (
-                      <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-slate-600/50 bg-navy-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
-                        Layout Preview (.{project.previewType === 'hr' ? 'twb' : 'pbit'})
+                    ) : (
+                      <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-electric-400/35 bg-navy-950/85 px-2.5 py-1 font-mono text-[10px] text-electric-200 backdrop-blur-md">
+                        Conceptual Layout · {project.gallery?.length || 1} {project.gallery?.length > 1 ? 'Pages' : 'View'}
                       </span>
-                    ) : null}
+                    )}
                   </div>
 
                   {/* Content panel */}

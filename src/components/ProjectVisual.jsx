@@ -12,8 +12,8 @@ export default function ProjectVisual({ type, screenshotUrl, title }) {
       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#071126] via-[#0B1733] to-[#130D2B] p-2.5 sm:p-3">
         <img
           src={screenshotUrl}
-          alt={`${title} dashboard screenshot`}
-          className="h-full w-full rounded-xl bg-white/95 object-contain shadow-md transition-transform duration-500 group-hover:scale-[1.02]"
+          alt={`${title} dashboard preview`}
+          className="h-full w-full rounded-xl object-contain shadow-md transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
     );

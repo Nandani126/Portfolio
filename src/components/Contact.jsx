@@ -151,13 +151,44 @@ export default function Contact() {
       }
     }
 
-    // Graceful zero-config fallback: pre-filled mailto draft + copy option
-    const mailtoUrl = buildMailtoHref();
-    window.location.href = mailtoUrl;
-    setStatus({
-      state: 'fallback',
-      message: `Your email client has been opened with your message drafted to ${profile.email}. If it did not open, copy the email address below.`,
-    });
+    // Option 3: Built-in zero-key direct email delivery via FormSubmit.co
+    // (One-time activation click required on the very first submission in Gmail)
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          _subject: `[Portfolio] ${form.subject.trim()}`,
+          message: form.message.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && (data.success === 'true' || data.success === true)) {
+        setForm(initialForm);
+        setStatus({
+          state: 'success',
+          message:
+            'Thank you! Your message has been sent directly to Nandani. (First-time setup: please click Activate in the confirmation email if prompted.)',
+        });
+        return;
+      }
+      throw new Error(data.message || 'FormSubmit delivery unavailable.');
+    } catch {
+      // Graceful fallback: open pre-filled mailto draft so recruiter is never blocked
+      const mailtoUrl = buildMailtoHref();
+      window.location.href = mailtoUrl;
+      setStatus({
+        state: 'fallback',
+        message: `Could not reach the mail service right now, so your email client has been opened with a drafted message to ${profile.email}.`,
+      });
+    }
   };
 
   const contactItems = [
@@ -443,7 +474,7 @@ export default function Contact() {
                 <p className="text-[11px] text-slate-400">
                   {hasApiProvider
                     ? 'Messages are delivered directly to Nandani.'
-                    : 'Opens your default email client with a pre-filled draft.'}
+                    : 'Direct delivery enabled (FormSubmit) with automatic email fallback.'}
                 </p>
               </div>
             </form>

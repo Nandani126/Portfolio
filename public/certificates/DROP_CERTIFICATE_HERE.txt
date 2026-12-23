@@ -1,0 +1,10 @@
+Drop your official Infosys Springboard Data Analytics certificate (PDF, PNG, or JPG) into this folder.
+
+Example:
+  public/certificates/infosys-data-analytics.pdf
+
+Then update `certifications[0].fileUrl` in `src/data/portfolioData.js`:
+  fileUrl: './certificates/infosys-data-analytics.pdf',
+  fileType: 'pdf', // or 'image' for PNG/JPG
+
+Commit and push to GitHub (`git push origin main`) to publish it live automatically.
