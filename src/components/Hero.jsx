@@ -195,11 +195,17 @@ export default function Hero() {
 
                 <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-b from-navy-850 via-navy-900 to-navy-950">
                   {profile.photoUrl ? (
-                    <img
-                      src={profile.photoUrl}
-                      alt={`${profile.name} — Data Analyst`}
-                      className="h-full w-full object-cover object-top"
-                    />
+                    <>
+                      <img
+                        src={profile.photoUrl}
+                        alt={`${profile.name} — Data Analyst`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/65 via-navy-950/15 to-transparent"
+                      />
+                    </>
                   ) : (
                     /* Refined editorial monogram portrait frame until real headshot is dropped in public/images/profile.jpg */
                     <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6 text-center">
